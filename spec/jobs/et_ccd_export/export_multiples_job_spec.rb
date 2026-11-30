@@ -15,6 +15,15 @@ RSpec.describe EtCcdExport::ExportMultiplesJob do
     stub_const('EtCcdExport::ApplicationEventsService', fake_events_service)
   end
 
+  describe '.wait_strategy' do
+    it 'interprets a decimal retry wait as minutes' do
+      config = Rails.application.config.et_ccd_export
+      allow(config).to receive(:retry_wait_strategy).and_return('0.5')
+
+      expect(described_class.wait_strategy).to eq(30.seconds)
+    end
+  end
+
   describe '#perform' do
     let(:example_ccd_data) { { ethosCaseReference: "exampleEthosCaseReference" } }
     let(:example_ccd_data_primary) { { ethosCaseReference: "exampleEthosCaseReferencePrimary" } }
