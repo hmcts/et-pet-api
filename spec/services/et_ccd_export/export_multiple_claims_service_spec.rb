@@ -299,4 +299,28 @@ RSpec.describe EtCcdExport::ExportMultipleClaimsService do
       expect(ccd_case['case_fields']).to include 'feeGroupReference' => example_ccd_data[:feeGroupReference]
     end
   end
+
+  describe '#export_header' do
+    let(:fake_client_class) { class_spy('EtCcdClient::Client') }
+    let(:fake_client_instance) { instance_spy('EtCcdClient::Client', caseworker_start_bulk_creation: {'token' => 'faketoken'}, caseworker_case_create: nil) }
+
+    subject(:service) do
+      allow(fake_client_class).to receive(:use).and_yield(fake_client_instance)
+      described_class.new presenter: mock_presenter,
+                          header_presenter: mock_header_presenter,
+                          envelope_presenter: mock_envelope_presenter,
+                          disallow_file_extensions: [],
+                          application_events_service: fake_events_service,
+                          client_class: fake_client_class
+    end
+
+    it 'ensures the primary claimant is first' do
+      primary_reference = '2400001/2026'
+      respondent_name = "Naughty Boy"
+      case_references = ['2400002/2026', '2400003/2026', '2400001/2026', '2400004/2026']
+      expected_case_references = ['2400001/2026', '2400002/2026', '2400003/2026', '2400004/2026']
+      service.export_header(primary_reference, respondent_name, case_references, 'Manchester_Multiples', nil, sidekiq_job_data: { jid: 'examplejid' })
+      expect(mock_header_presenter).to have_received(:present).with(primary_reference:, respondent_name:, case_references: expected_case_references, event_token: 'faketoken')
+    end
+  end
 end

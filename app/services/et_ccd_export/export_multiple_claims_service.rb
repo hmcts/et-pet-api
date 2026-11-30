@@ -69,10 +69,11 @@ module EtCcdExport
     # @param [Hash] sidekiq_job_data
     def export_header(primary_reference, respondent_name, case_references, case_type_id, _export_id, sidekiq_job_data:, send_request_id: false, extra_headers: {}) # rubocop:disable Metrics/ParameterLists
       extra_headers = extra_headers.merge('request_id' => sidekiq_job_data['jid']) if send_request_id
+      sorted_case_references = case_references.sort { |a, b| a.split('/').first <=> b.split('/').first }
       client_class.use do |client|
         resp = client.caseworker_start_bulk_creation(case_type_id: case_type_id, extra_headers: extra_headers)
         event_token = resp['token']
-        data = header_presenter.present(primary_reference: primary_reference, respondent_name: respondent_name, case_references: case_references, event_token: event_token)
+        data = header_presenter.present(primary_reference: primary_reference, respondent_name: respondent_name, case_references: sorted_case_references, event_token: event_token)
         client.caseworker_case_create(data, case_type_id: case_type_id, extra_headers: extra_headers)
       end
     end

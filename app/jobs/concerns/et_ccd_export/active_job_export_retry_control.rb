@@ -46,7 +46,7 @@ module EtCcdExport
       def wait_strategy
         strategy = Rails.application.config.et_ccd_export.retry_wait_strategy
         case strategy
-        when /\A\d+\z/ then strategy.to_i.minutes
+        when /\A(?:\d|\.)+\z/ then strategy.to_f.minutes
         else :polynomially_longer
         end
       end

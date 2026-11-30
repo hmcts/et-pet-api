@@ -2,7 +2,7 @@ inherit_from:
   - .rubocop_todo.yml
 AllCops:
   NewCops: enable
-  TargetRubyVersion: 2.7
+  TargetRubyVersion: 4.0
   # Exclude anything that isn't really part of our code.
   # rails_helper is excluded because it's full of solecisms, but it's mostly
   # generated code and copy-and-pasted snipets from READMEs.
@@ -653,10 +653,9 @@ Rails/SelectMap: # new in 2.21
   Enabled: true
 Rails/UnusedRenderContent: # new in 2.21
   Enabled: true
-require:
+plugins:
   - rubocop-rspec
   - rubocop-rspec_rails
-plugins:
   - rubocop-rails
   - rubocop-factory_bot
   - rubocop-capybara

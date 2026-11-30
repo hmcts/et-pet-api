@@ -27,10 +27,10 @@ GIT
 
 GIT
   remote: https://github.com/hmcts/et-fake-ccd.git
-  revision: 75711926b6097940c37067ea024dba84063a494a
-  tag: v3.2.4
+  revision: 852ed261792d4ee37ac52cf339d3bf4c47cdfa27
+  tag: v3.2.5
   specs:
-    et_fake_ccd (3.2.4)
+    et_fake_ccd (3.2.5)
       activemodel (>= 7.0)
       json-schema (~> 4.1.1)
       puma (>= 6.4)
@@ -555,10 +555,10 @@ GEM
       crack (>= 0.3.2)
       hashdiff (>= 0.4.0, < 2.0.0)
     websocket (1.2.11)
-    websocket-driver (0.8.2)
+    websocket-driver (0.9.1)
       base64
-      websocket-extensions (>= 0.1.0)
-    websocket-extensions (0.1.5)
+      websocket-extensions (>= 0.2.0)
+    websocket-extensions (0.3.0)
     xpath (3.2.0)
       nokogiri (~> 1.8)
     zeitwerk (2.8.3)
