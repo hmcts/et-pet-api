@@ -44,7 +44,7 @@ RSpec.describe BuildResponseCommand do
       expect(meta).to include(reference: root_object.reference)
     end
 
-    it 'adds todays datetime to the date_of_receipt' do
+    it 'adds the date of receipt datetime to the response' do
       # Setup
       meta = {}
 
@@ -52,10 +52,10 @@ RSpec.describe BuildResponseCommand do
       command.apply(root_object, meta: meta)
 
       # Assert
-      expect(root_object.date_of_receipt).to be_within(1.minute).of(Time.zone.now)
+      expect(root_object.date_of_receipt).to eq data[:date_of_receipt]
     end
 
-    it 'adds todays datetime to the meta[submitted_at]' do
+    it 'adds the date of receipt to the meta[submitted_at]' do
       # Setup
       meta = {}
 
@@ -63,7 +63,7 @@ RSpec.describe BuildResponseCommand do
       command.apply(root_object, meta: meta)
 
       # Assert
-      expect(meta[:submitted_at]).to be_within(1.minute).of(Time.zone.now)
+      expect(meta[:submitted_at]).to eq data[:date_of_receipt]
     end
   end
 

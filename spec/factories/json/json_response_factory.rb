@@ -94,6 +94,7 @@ FactoryBot.define do
       case_number { '1454321/2017' }
       agree_with_employment_dates { 'false' }
       defend_claim { true }
+      date_of_receipt { Time.zone.parse("2026-08-31 23:45:00") }
     end
 
     trait :full do

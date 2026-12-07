@@ -16,6 +16,7 @@ module EtApi
         def initialize(mail, template_reference:)
           self.mail = mail
           self.template_reference = template_reference
+          self.time_zone = 'London'
           multipart = mail.parts.detect { |p| p.content_type =~ %r{multipart/alternative} }
           part = multipart.parts.detect { |p| p.content_type =~ %r{text/html} }
           body = part.nil? ? '' : part.body.to_s
@@ -39,7 +40,7 @@ module EtApi
             assert_office_name_element(office.name)
             assert_office_address_element(office.address)
             assert_office_telephone_element(office.telephone)
-            assert_submission_date
+            assert_submission_date(input_data[:date_of_receipt])
             expect(attached_pdf_for(reference: reference)).to be_present
           end
           true
@@ -70,12 +71,8 @@ module EtApi
           false
         end
 
-        def assert_submission_date
-          now = Time.zone.now
-
-          return if has_submission_date_element?(now.strftime('%d/%m/%Y'))
-
-          assert_submission_date_element((now - 1.minute).strftime('%d/%m/%Y'))
+        def assert_submission_date(date_of_receipt)
+          assert_submission_date_element(date_of_receipt.in_time_zone(time_zone).strftime('%d/%m/%Y'))
         end
 
         def assert_office_address_element(office_address)
@@ -94,7 +91,7 @@ module EtApi
           mail.parts.attachments.detect { |a| a.filename == "#{reference}.pdf" }
         end
 
-        attr_accessor :mail, :template_reference
+        attr_accessor :mail, :template_reference, :time_zone
       end
     end
   end

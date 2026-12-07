@@ -14,7 +14,7 @@ module EtApi
               company_number: respondent.fetch(:company_number, ''),
               type_of_employer: respondent.fetch(:type_of_employer, ''),
               contact: respondent.fetch(:contact, ''),
-              address: [address[:building], address[:street], address[:locality], address[:county]].join("\n"),
+              address: [address[:building], address[:street], address[:locality], address[:county]].compact.reject(&:empty?).join("\n"),
               post_code: address[:post_code].tr(' ', ''),
               address_dx_number: respondent[:dx_number] || '',
               phone_number: respondent[:address_telephone_number] || '',

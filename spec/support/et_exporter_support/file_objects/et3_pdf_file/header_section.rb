@@ -9,16 +9,16 @@ module EtApi
             if template == 'et3-v2-cy'
               expected_values = {
                 case_number: response[:case_number],
-                date_received: formatted_date(Time.zone.now)
+                date_received: formatted_date(response[:date_of_receipt].in_time_zone('London'))
               }
               expect(mapped_field_values).to eql(expected_values)
             else
               expected_values = {
                 case_number: response[:case_number],
-                date_received: formatted_date(Time.zone.now),
+                date_received: formatted_date(response[:date_of_receipt].in_time_zone('London')),
                 rtf: response[:additional_information_key].present?
               }
-              expect(mapped_field_values).to eql(expected_values).or(include(expected_values.merge(date_received: formatted_date(1.hour.ago))))
+              expect(mapped_field_values).to eql(expected_values)
             end
           end
         end

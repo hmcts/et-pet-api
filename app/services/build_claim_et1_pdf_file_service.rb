@@ -267,13 +267,6 @@ class BuildClaimEt1PdfFileService # rubocop:disable Metrics/ClassLength
     val.slice(0, 7)
   end
 
-  def format_date(date, optional: false)
-    return nil if date.nil? && optional
-
-    date = ActiveSupport::TimeZone['London'].parse(date) if date.is_a?(String)
-    date.in_time_zone(time_zone).strftime "%d/%m/%Y"
-  end
-
   def owed_anything?
     (PAY_CLAIMS - ['redundancy']).any? { |type| source.pay_claims.include?(type) }
   end
