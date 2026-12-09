@@ -45,6 +45,7 @@ class BuildResponseCommand < BaseCommand
   validates :agree_with_employment_dates, inclusion: { in: ['true', 'false', 'not_applicable', '', nil] }
   validates :continued_employment, inclusion: { in: ['true', 'false', 'not_applicable', '', nil] }
   validates :agree_with_claimants_description_of_job_or_title, inclusion: { in: ['true', 'false', 'not_applicable', '', nil] }
+  validates :date_of_receipt, presence: true
 
   def initialize(*, **)
     super
