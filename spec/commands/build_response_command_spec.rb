@@ -180,5 +180,34 @@ RSpec.describe BuildResponseCommand do
         expect(command.errors.details[:queried_hours]).to include(hash_including(error: :less_than_or_equal_to, value: be_within(0.001).of(data[:queried_hours]), count: 168))
       end
     end
+
+    context 'with nil date_of_receipt' do
+      let(:data) { attributes_for(:json_response_data, :full, date_of_receipt: nil) }
+
+      it 'contains the correct error key in the date_of_receipt attributes' do
+        command.validate
+
+        expect(command.errors.details[:date_of_receipt]).to include(error: :blank)
+      end
+    end
+
+    context 'with invalid date_of_receipt' do
+      let(:data) { attributes_for(:json_response_data, :full, date_of_receipt: 'invalid') }
+
+      it 'contains the correct error key in the date_of_receipt attributes' do
+        command.validate
+
+        expect(command.errors.details[:date_of_receipt]).to include(error: :blank)
+      end
+    end
+
+    context 'with valid date_of_receipt' do
+      let(:data) { attributes_for(:json_response_data, :full) }
+
+      it 'contains no errors for date_of_receipt' do
+        command.validate
+        expect(command.errors.details[:date_of_receipt]).to be_empty
+      end
+    end
   end
 end
