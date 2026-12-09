@@ -4,6 +4,7 @@ class BuildResponseCommand < BaseCommand
   attribute :defend_claim, :boolean
   attribute :claimants_name, :string
   attribute :agree_with_early_conciliation_details, :boolean
+  attribute :date_of_receipt, :datetime
   attribute :disagree_conciliation_reason, :string
   attribute :employment_start, :date
   attribute :employment_end, :date
@@ -75,7 +76,6 @@ class BuildResponseCommand < BaseCommand
       office_code = to.case_number[0..1]
       to.reference = "#{office_code}#{reference_service.next_number}00"
     end
-    to.date_of_receipt = Time.zone.now
   end
 
   def validate_office_code_in_case_number

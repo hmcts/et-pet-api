@@ -7,8 +7,8 @@ class BuildResponsePdfFileService # rubocop:disable Metrics/ClassLength
 
   TITLES_WITHOUT_OTHER = ['Mr', 'Mrs', 'Miss', 'Ms', nil].freeze
 
-  def self.call(source, template_reference: 'et3-v4-en', **)
-    new(source, template_reference: template_reference).call
+  def self.call(source, template_reference: 'et3-v4-en', time_zone: 'London', **)
+    new(source, template_reference:, time_zone:, **).call
   end
 
   def call
@@ -42,7 +42,7 @@ class BuildResponsePdfFileService # rubocop:disable Metrics/ClassLength
   # rubocop:disable Metrics/MethodLength
   def apply_header_pdf_fields(result)
     apply_field result, source.case_number, :header, :case_number
-    apply_field result, source.date_of_receipt.try(:strftime, '%d/%m/%Y'), :header, :date_received
+    apply_field result, format_date(source.date_of_receipt), :header, :date_received
     apply_field result, source.additional_information_file?, :header, :rtf
   end
 
@@ -56,7 +56,7 @@ class BuildResponsePdfFileService # rubocop:disable Metrics/ClassLength
     apply_field result, respondent.name, :respondent, :name
     apply_field result, respondent.contact, :respondent, :contact
     if field_definition?(:respondent, :address)
-      apply_field result, [address.building, address.street, address.locality, address.county].join("\n"), :respondent, :address
+      apply_field result, [address.building, address.street, address.locality, address.county].compact.reject(&:empty?).join("\n"), :respondent, :address
       apply_field result, address.post_code.tr(' ', ''), :respondent, :post_code
     else
       apply_field result, address.building, :respondent, :address, :building

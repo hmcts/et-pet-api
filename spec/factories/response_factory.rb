@@ -4,7 +4,7 @@ FactoryBot.define do
       ready_for_export_to { [] }
       additional_information_key { nil }
     end
-    date_of_receipt { Time.zone.now }
+    date_of_receipt { Time.zone.parse("2026-08-31 23:45:00") }
     case_number { '2212345/2016' }
     claimants_name { 'Joe Strummer' }
     employment_start { Time.zone.parse('1 January 2014') }

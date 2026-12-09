@@ -13,13 +13,14 @@ module EtApi
           instances.detect { |instance| instance.has_correct_subject? && instance.has_reference?(reference) }
         end
 
-        def initialize(*args, template_reference:)
-          super(*args)
+        def initialize(*, template_reference:)
+          super(*)
           multipart = mail.parts.detect { |p| p.content_type =~ %r{multipart/alternative} }
           part = multipart.parts.detect { |p| p.content_type =~ %r{text/plain} }
           self.body = part.nil? ? '' : part.body.to_s
           self.lines = body.lines.map { |l| l.to_s.strip }
           self.template_reference = template_reference
+          self.time_zone = 'London'
         end
 
         def has_reference?(reference)
@@ -47,7 +48,7 @@ module EtApi
             assert_office_name(office.name)
             assert_office_address(office.address)
             assert_office_telephone(office.telephone)
-            assert_submission_date
+            assert_submission_date(input_data.date_of_receipt)
             expect(attached_pdf_for(reference: reference)).to be_present
           end
           true
@@ -55,12 +56,8 @@ module EtApi
 
         private
 
-        def assert_submission_date
-          now = Time.zone.now
-
-          return if has_submission_date_line?(now.strftime('%d/%m/%Y'))
-
-          assert_submission_date_line((now - 1.minute).strftime('%d/%m/%Y'))
+        def assert_submission_date(date_of_receipt)
+          assert_submission_date_line(date_of_receipt.in_time_zone(time_zone).strftime('%d/%m/%Y'))
         end
 
         def attached_pdf_for(reference:)
@@ -102,7 +99,7 @@ module EtApi
           false
         end
 
-        attr_accessor :body, :lines, :template_reference
+        attr_accessor :body, :lines, :template_reference, :time_zone
       end
     end
   end

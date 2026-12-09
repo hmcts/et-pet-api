@@ -36,6 +36,13 @@ module PdfBuilder
     def fill_in_pdf_form(template_path:, data:, to:)
       builder.fill_form(template_path, to, data)
     end
+
+    def format_date(date, optional: false)
+      return nil if date.nil? && optional
+
+      date = ActiveSupport::TimeZone['London'].parse(date) if date.is_a?(String)
+      date.in_time_zone(time_zone).strftime "%d/%m/%Y"
+    end
   end
 end
 
